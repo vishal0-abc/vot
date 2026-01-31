@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Voting System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center mb-6 text-blue-600">
+      Online Voting System
+    </h1>
+
+    <!-- Candidates -->
+    <div class="space-y-4">
+      <button onclick="vote('A')" 
+        class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
+        Vote for Candidate A
+      </button>
+
+      <button onclick="vote('B')" 
+        class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">
+        Vote for Candidate B
+      </button>
+
+      <button onclick="vote('C')" 
+        class="w-full bg-purple-500 text-white py-2 rounded hover:bg-purple-600">
+        Vote for Candidate C
+      </button>
+    </div>
+
+    <!-- Result -->
+    <div class="mt-6 bg-gray-50 p-4 rounded">
+      <h2 class="font-semibold mb-2">Results:</h2>
+      <p>Candidate A: <span id="A">0</span></p>
+      <p>Candidate B: <span id="B">0</span></p>
+      <p>Candidate C: <span id="C">0</span></p>
+    </div>
+
+    <p id="msg" class="text-center text-red-500 mt-4"></p>
+  </div>
+
+  <script>
+    let voted = false;
+    let votes = { A: 0, B: 0, C: 0 };
+
+    function vote(candidate) {
+      if (voted) {
+        document.getElementById("msg").innerText = "You have already voted!";
+        return;
+      }
+
+      votes[candidate]++;
+      document.getElementById(candidate).innerText = votes[candidate];
+      voted = true;
+      document.getElementById("msg").innerText = "Thank you for voting!";
+    }
+  </script>
+
+</body>
+</html>
